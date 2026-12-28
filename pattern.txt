@@ -1,0 +1,2 @@
+# name              pattern                          instrLen  dispOff
+skin_table          48 8B 05 ?? ?? ?? ?? 48 85 C0    7         3
