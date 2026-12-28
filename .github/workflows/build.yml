@@ -1,0 +1,28 @@
+name: Build SkinChanger
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get ImGui
+        run: git clone --depth 1 --branch docking https://github.com/ocornut/imgui.git imgui
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build
+        shell: cmd
+        run: build.bat
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: so2skinchanger-windows
+          path: so2skinchanger.exe
